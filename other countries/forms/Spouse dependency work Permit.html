@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit Documents for Spouse Dependency Work Permit</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            justify-content: center;
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+
+        .styled-form {
+            background: #fff;
+            padding: 40px;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 900px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .styled-form h1 {
+            text-align: center;
+            font-size: 28px;
+            margin-bottom: 10px;
+            color: #2d3748;
+            font-weight: 700;
+            animation: slideDown 0.5s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .form-subtitle {
+            text-align: center;
+            color: #718096;
+            font-size: 14px;
+            margin-bottom: 30px;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .form-group {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 25px;
+            animation: slideInLeft 0.5s ease-out;
+            animation-fill-mode: both;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .form-group:nth-child(1) { animation-delay: 0.1s; }
+        .form-group:nth-child(2) { animation-delay: 0.2s; }
+        .form-group:nth-child(3) { animation-delay: 0.3s; }
+        .form-group:nth-child(4) { animation-delay: 0.4s; }
+
+        label {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #2d3748;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+        }
+
+        label .required {
+            color: #e53e3e;
+            margin-left: 4px;
+        }
+
+        input,
+        select,
+        textarea {
+            padding: 14px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 14px;
+            background: #f7fafc;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', Arial, sans-serif;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            transform: translateY(-2px);
+        }
+
+        input:hover,
+        select:hover,
+        textarea:hover {
+            border-color: #cbd5e0;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .dynamic-field {
+            display: none;
+            animation: slideDown 0.4s ease-out;
+            overflow: hidden;
+        }
+
+        .dynamic-field.show {
+            display: flex;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                max-height: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                max-height: 100px;
+                transform: translateY(0);
+            }
+        }
+
+        .submit-btn {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        input[type="submit"] {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 16px 40px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            max-width: 300px;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        input[type="submit"]:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        input[type="submit"]:active {
+            transform: translateY(0);
+        }
+
+        .info-icon {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            background: #667eea;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            font-size: 12px;
+            line-height: 16px;
+            margin-left: 6px;
+            cursor: help;
+        }
+
+        select option {
+            padding: 10px;
+        }
+
+        .form-divider {
+            height: 1px;
+            background: linear-gradient(to right, transparent, #e2e8f0, transparent);
+            margin: 30px 0;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                flex-direction: column;
+            }
+
+            .styled-form {
+                padding: 30px 20px;
+            }
+
+            .styled-form h1 {
+                font-size: 24px;
+            }
+        }
+
+        /* Pulse animation for submit button */
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            }
+            50% {
+                box-shadow: 0 4px 25px rgba(102, 126, 234, 0.6);
+            }
+        }
+
+        input[type="submit"]:hover {
+            animation: pulse 2s infinite;
+        }
+    </style>
+</head>
+
+<body>
+    <form class="styled-form" action="https://getform.io/f/bgdjezka" method="post" enctype="multipart/form-data">
+        <h1>Apply for Spouse Dependency Work Permit</h1>
+        <p class="form-subtitle">Please fill out all required fields to process your application</p>
+
+        <input type="hidden" name="access_key" value="e30973d5-8a75-4b07-87df-9b26e75ac377">
+
+        <div class="form-row">
+            <div class="form-group">
+                <label>Full Name<span class="required">*</span></label>
+                <input type="text" name="name" placeholder="Enter your full name" required>
+            </div>
+            <div class="form-group">
+                <label>Spouse Name<span class="required">*</span></label>
+                <input type="text" name="spouse_name" placeholder="Enter spouse's full name" required>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label>Email Address<span class="required">*</span></label>
+                <input type="email" name="email" placeholder="your.email@example.com" required>
+            </div>
+            <div class="form-group">
+                <label>Mobile Number<span class="required">*</span></label>
+                <input type="tel" name="mobile" placeholder="+1 (123) 456-7890" required>
+            </div>
+        </div>
+
+        <div class="form-divider"></div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label>Main Applicant Name<span class="required">*</span></label>
+                <input type="text" name="main_applicant" placeholder="Enter main applicant's name" required>
+            </div>
+            <div class="form-group">
+                <label>Relationship Status With Spouse<span class="required">*</span></label>
+                <select name="relationship" required>
+                    <option value="" disabled selected>—Please choose an option—</option>
+                    <option value="husband">Husband</option>
+                    <option value="wife">Wife</option>
+                    <option value="partner">Partner</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Is this your first marriage?<span class="required">*</span></label>
+            <select name="first_marriage" id="firstMarriage" required>
+                <option value="" disabled selected>—Please choose an option—</option>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+            </select>
+        </div>
+
+        <!-- Dynamic field for divorce status -->
+        <div class="form-group dynamic-field" id="divorceField">
+            <label>Are you legally divorced?<span class="required">*</span></label>
+            <select name="legally_divorced" id="legallyDivorced">
+                <option value="" disabled selected>—Please choose an option—</option>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Do you have valid marriage proof? (Certificate & Photos)<span class="required">*</span></label>
+            <select name="marriage_certificate" id="marriageProof" required>
+                <option value="" disabled selected>—Please choose an option—</option>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+            </select>
+        </div>
+
+        <!-- Dynamic field for upload -->
+        <div class="form-group dynamic-field" id="uploadField">
+            <label>upload marriage proof (Certificate)<span class="required">*</span></label>
+            <input type="file" name="img" id="img">
+        </div>
+
+        <div class="form-divider"></div>
+
+        <div class="form-group">
+            <label>Your Visa/Spouse's Visa Status<span class="required">*</span></label>
+            <select name="visa_status" required>
+                <option value="" disabled selected>—Please choose an option—</option>
+                <option value="student_visa">Student Visa</option>
+                <option value="work_permit">Work Permit</option>
+                <option value="permanent_resident">Permanent Resident</option>
+                <option value="citizen">Citizen</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Additional Information</label>
+            <textarea name="additional_info" rows="4" placeholder="Please mention any additional details that may be relevant to your application..."></textarea>
+        </div>
+
+        <div class="submit-btn">
+            <input type="submit" value="Submit Application">
+        </div>
+    </form>
+
+    <script>
+        // Dynamic field display logic for first marriage
+        const firstMarriageSelect = document.getElementById('firstMarriage');
+        const divorceField = document.getElementById('divorceField');
+        const legallyDivorcedSelect = document.getElementById('legallyDivorced');
+
+        firstMarriageSelect.addEventListener('change', function() {
+            if (this.value === 'No') {
+                divorceField.classList.add('show');
+                legallyDivorcedSelect.setAttribute('required', 'required');
+            } else {
+                divorceField.classList.remove('show');
+                legallyDivorcedSelect.removeAttribute('required');
+                legallyDivorcedSelect.value = '';
+            }
+        });
+
+        // Dynamic field display logic for marriage proof upload
+        const marriageProofSelect = document.getElementById('marriageProof');
+        const uploadField = document.getElementById('uploadField');
+        const uploadInput = document.getElementById('img');
+
+        marriageProofSelect.addEventListener('change', function() {
+            if (this.value === 'Yes') {
+                uploadField.classList.add('show');
+                uploadInput.setAttribute('required', 'required');
+            } else {
+                uploadField.classList.remove('show');
+                uploadInput.removeAttribute('required');
+                uploadInput.value = '';
+            }
+        });
+
+        // Add smooth transitions to form inputs
+        const inputs = document.querySelectorAll('input, select, textarea');
+        inputs.forEach(input => {
+            input.addEventListener('focus', function() {
+                this.parentElement.style.transform = 'scale(1.02)';
+                this.parentElement.style.transition = 'transform 0.3s ease';
+            });
+
+            input.addEventListener('blur', function() {
+                this.parentElement.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</body>
+
+</html>
